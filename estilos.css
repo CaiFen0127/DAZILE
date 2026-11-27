@@ -5,6 +5,7 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: rgb(204, 226, 231);
 }
 
 body {
@@ -23,7 +24,7 @@ body {
 
 header {
     background-color: #ffffff;
-    border-bottom: 1px solid #d5d9dd;
+    border-bottom: 1px solid #0080ff;
     position: sticky;
     top: 0;
     z-index: 10;
