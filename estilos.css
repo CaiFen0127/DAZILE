@@ -1,4 +1,17 @@
-/* Estilos generales de DAZILE */
+
+:root {
+    --fondo: #111317;
+    --fondo-tarjeta: #1b1f26;
+    --texto: #f0f4f8;
+    --texto-suave: #b4bfca;
+    --azul: #0055ff;
+    --cian: #00b4d8;
+    --borde: #2c333d;
+    --sombra: 0 4px 14px rgba(0, 0, 0, 0.5);
+    --radio: 12px;
+}
+
+/* ---------- Estilos generales ---------- */
 * {
     box-sizing: border-box;
 }
@@ -10,7 +23,8 @@ html {
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: #292d32;
+    background-color: var(--fondo);
+    color: var(--texto);
     font-size: 16px;
     line-height: 1.6;
 }
@@ -21,11 +35,25 @@ body {
     margin: auto;
 }
 
+/* Enlaces: por defecto cian */
+a {
+    color: var(--cian);
+}
+
+/* Cuando se navega con el teclado, se ve dónde está el foco */
+a:focus,
+button:focus,
+input:focus {
+    outline: 2px solid var(--cian);
+    outline-offset: 2px;
+}
+
+/* ---------- Cabecera ---------- */
 header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #0080ff;
-    position: sticky;
-    top: 0;
+    background-color: var(--fondo-tarjeta);
+    border-bottom: 2px solid var(--azul);
+    box-shadow: var(--sombra);
+    position: relative;
     z-index: 10;
 }
 
@@ -41,30 +69,36 @@ header {
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-size: 24px;
-  font-weight: bold;
-  color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--texto);
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 8px;
 }
 
-nav a, .idiomas a {
-    color: #343a40;
+nav a,
+.idiomas a {
+    color: var(--texto);
     text-decoration: none;
     font-size: 14px;
 }
 
-nav a:hover, .redes a:hover {
-    color: #718997;
-    text-decoration: underline;
+nav a {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background-color: var(--azul);
+    color: #ffffff;
 }
 
 .idiomas {
@@ -72,16 +106,18 @@ nav a:hover, .redes a:hover {
     align-items: center;
     gap: 6px;
     font-size: 13px;
+    color: var(--texto-suave);
 }
 
+/* ---------- Portada ---------- */
 .portada {
-    background-color: #e9eef1;
+    background-color: var(--fondo-tarjeta);
     padding: 100px 0;
-    border-bottom: 1px solid #d5d9dd;
+    border-bottom: 1px solid var(--borde);
 }
 
 .etiqueta {
-    color: #647985;
+    color: var(--cian);
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -90,25 +126,26 @@ nav a:hover, .redes a:hover {
 h1 {
     font-size: 42px;
     line-height: 1.2;
-    color: #263d52;
+    color: var(--texto);
     margin: 15px 0;
 }
 
 h2 {
     font-size: 30px;
-    color: #263d52;
+    color: var(--cian);
     margin-top: 5px;
     margin-bottom: 15px;
 }
 
 h3 {
     font-size: 20px;
-    color: #344b5e;
+    color: var(--cian);
     margin-top: 5px;
 }
 
 p {
     font-size: 16px;
+    color: var(--texto-suave);
 }
 
 .texto-portada {
@@ -116,30 +153,51 @@ p {
     margin-bottom: 28px;
 }
 
+/* ---------- Botones ---------- */
 .boton {
     display: inline-block;
-    background-color: #40596b;
-    color: white;
-    border: 1px solid #40596b;
-    border-radius: 3px;
+    background-color: var(--azul);
+    color: #ffffff;
+    border: 2px solid var(--azul);
+    border-radius: 8px;
     padding: 11px 20px;
     font-size: 15px;
+    font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    box-shadow: var(--sombra);
 }
 
 .boton:hover {
-    background-color: #263d52;
+    background-color: var(--cian);
+    border-color: var(--cian);
+    color: #111317;
 }
 
+/* Botón "Quitar" del carrito: más discreto, solo con borde */
+.boton.quitar {
+    background-color: transparent;
+    border-color: var(--cian);
+    color: var(--cian);
+    padding: 6px 12px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.boton.quitar:hover {
+    background-color: var(--cian);
+    color: #111317;
+}
+
+/* ---------- Secciones ---------- */
 .seccion {
     padding: 65px 0;
 }
 
 .fondo {
-    background-color: #f1f3f4;
-    border-top: 1px solid #e0e3e5;
-    border-bottom: 1px solid #e0e3e5;
+    background-color: var(--fondo-tarjeta);
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
 }
 
 .introduccion {
@@ -147,6 +205,7 @@ p {
     margin-bottom: 30px;
 }
 
+/* Rejilla de 3 columnas (Grid) */
 .rejilla {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -154,15 +213,35 @@ p {
     margin-top: 25px;
 }
 
-.tarjeta, .panel {
-    background-color: white;
-    border: 1px solid #d9dfe3;
-    border-radius: 4px;
+/* ---------- Tarjetas y paneles ---------- */
+.tarjeta,
+.panel {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
     padding: 24px;
+    box-shadow: var(--sombra);
+}
+
+/* En las secciones con fondo, las tarjetas se ven más oscuras para destacar */
+.fondo .tarjeta,
+.fondo .panel {
+    background-color: var(--fondo);
+}
+
+/* Efecto hover en las tarjetas de servicios */
+.servicio:hover {
+    border-color: var(--cian);
+}
+
+.servicio .precio {
+    color: var(--cian);
+    font-size: 20px;
+    font-weight: bold;
 }
 
 .icono {
-    color: #657f90;
+    color: var(--cian);
     font-size: 32px;
     margin-bottom: 10px;
 }
@@ -176,10 +255,11 @@ p {
 
 hr {
     border: 0;
-    border-top: 1px solid #d9dfe3;
+    border-top: 1px solid var(--borde);
     margin: 20px 0;
 }
 
+/* ---------- Formularios ---------- */
 .cuentas {
     grid-template-columns: 1fr 1fr;
     max-width: 850px;
@@ -198,31 +278,51 @@ label {
 
 input {
     padding: 11px;
-    border: 1px solid #cbd2d7;
-    border-radius: 3px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
     font-size: 15px;
     margin-bottom: 8px;
+}
+
+input::placeholder {
+    color: #7d8794;
+}
+
+input:hover {
+    border-color: var(--azul);
+}
+
+input:focus {
+    border-color: var(--cian);
 }
 
 .formulario .boton {
     margin-top: 8px;
 }
 
-.nota {
-    color: #707a80;
-    font-size: 13px;
-    margin-top: 18px;
+/* ---------- Carrito ---------- */
+.lista-carrito {
+    background-color: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 20px;
+    box-shadow: var(--sombra);
 }
 
-.carrito {
-    background-color: white;
-    border: 1px solid #d9dfe3;
-    border-radius: 4px;
-    padding: 20px;
+/* Cada producto que añade el JavaScript */
+.producto-carrito {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.producto-carrito:last-child {
+    border-bottom: none;
 }
 
 .total {
@@ -234,24 +334,34 @@ input {
     flex-wrap: wrap;
 }
 
+.total strong {
+    color: var(--cian);
+    font-size: 20px;
+}
+
+/* ---------- Contacto ---------- */
 .contacto {
     grid-template-columns: 1fr 1fr;
     align-items: start;
 }
 
-.contacto a {
-    color: #40596b;
+.contacto a:hover {
+    color: var(--texto);
 }
 
 .mapa iframe {
     width: 100%;
     height: 280px;
-    border: 1px solid #cbd2d7;
+    border: 2px solid var(--azul);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
 }
 
+/* ---------- Pie de página ---------- */
 footer {
-    background-color: #263d52;
-    color: #ffffff;
+    background-color: var(--fondo-tarjeta);
+    border-top: 2px solid var(--azul);
+    color: var(--texto);
     padding: 35px 0;
 }
 
@@ -264,7 +374,11 @@ footer {
 }
 
 .logo-pie {
-    color: white;
+    color: var(--texto);
+}
+
+.logo-pie span {
+    color: var(--cian);
 }
 
 .redes {
@@ -275,45 +389,34 @@ footer {
 }
 
 .redes a {
-    color: white;
+    color: var(--texto);
     font-size: 14px;
+    text-decoration: none;
 }
 
-.redes .fa-instagram {
-    background: linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* Los iconos de redes sociales usan el cian del logo */
+.redes i {
+    color: var(--cian);
 }
 
-.redes .fa-linkedin-in {
-    background-color: blue;
-}
-
-.redes .fa-whatsapp {
-    background: linear-gradient(45deg, green);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+.redes a:hover,
+.redes a:hover i {
+    color: var(--azul);
 }
 
 .copyright {
     width: 100%;
-    border-top: 1px solid #607482;
+    border-top: 1px solid var(--borde);
     padding-top: 15px;
     font-size: 13px;
     margin-bottom: 0;
 }
 
-/* Adaptación para móviles */
+/* ---------- Adaptación para móviles ---------- */
 @media (max-width: 750px) {
     .cabecera {
         flex-direction: column;
         align-items: flex-start;
-    }
-
-    nav {
-        gap: 10px;
     }
 
     .portada {
@@ -328,13 +431,17 @@ footer {
         font-size: 26px;
     }
 
-    .rejilla, .dos-columnas, .cuentas, .contacto {
+    .rejilla,
+    .dos-columnas,
+    .cuentas,
+    .contacto {
         grid-template-columns: 1fr;
     }
 
-    .carrito {
-        align-items: flex-start;
+    .producto-carrito {
         flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 
     .pie {
