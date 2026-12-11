@@ -102,8 +102,15 @@ nav a.actual {
 }
 
 /* SECCIONES */
+/* Todas las páginas están ocultas menos la que tiene la clase "activa" */
 .pagina {
-    scroll-margin-top: 80px;
+    display: none;
+}
+
+.pagina.activa {
+    display: flex;
+    align-items: center;
+    min-height: 85vh;
 }
 
 .portada {
@@ -378,10 +385,6 @@ footer {
 @media (max-width: 750px) {
     body {
         padding-top: 130px;
-    }
-
-    .pagina {
-        scroll-margin-top: 130px;
     }
 
     .cabecera {
