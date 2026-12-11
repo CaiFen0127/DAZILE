@@ -245,39 +245,39 @@
     </script>
 
     <script>
-    // Marca en el menú solo la sección que se está viendo
-    var enlaces = document.querySelectorAll('nav a');
+    // Solo se ve una página a la vez
     var paginas = document.querySelectorAll('.pagina');
-    var bloqueado = false;
-    var espera;
+    var enlaces = document.querySelectorAll('nav a');
 
-    function marcar(id) {
+    function mostrarPagina(id) {
+        var pagina = document.getElementById(id);
+        if (!pagina || !pagina.classList.contains('pagina')) {
+            id = 'inicio';
+        }
+
+        paginas.forEach(function (p) {
+            p.classList.toggle('activa', p.id === id);
+        });
+
         enlaces.forEach(function (a) {
             a.classList.toggle('actual', a.getAttribute('href') === '#' + id);
         });
+
+        window.scrollTo(0, 0);
     }
 
-    function marcarMenu() {
-        if (bloqueado) { return; }
-        var actual = paginas[0].id;
-        paginas.forEach(function (s) {
-            if (s.getBoundingClientRect().top <= 140) { actual = s.id; }
-        });
-        marcar(actual);
-    }
-
-    // Al hacer clic se marca ese enlace enseguida y se ignora el scroll mientras la página baja
-    enlaces.forEach(function (a) {
-        a.addEventListener('click', function () {
-            bloqueado = true;
-            marcar(a.getAttribute('href').slice(1));
-            clearTimeout(espera);
-            espera = setTimeout(function () { bloqueado = false; marcarMenu(); }, 900);
-        });
+    // Todos los enlaces que empiezan por # (menú, logo, botones...)
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        var destino = a.getAttribute('href');
+        if (destino.length > 1) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                mostrarPagina(destino.slice(1));
+            });
+        }
     });
 
-    window.addEventListener('scroll', marcarMenu);
-    marcarMenu();
+    mostrarPagina(location.hash.slice(1) || 'inicio');
 </script>
 
     <!-- Herramienta de Google Translate -->
