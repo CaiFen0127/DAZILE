@@ -73,11 +73,20 @@ header {
     text-decoration: none;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
 nav a {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
     color: white;
     text-decoration: none;
     font-size: 14px;
-    padding: 6px 10px;
+    padding: 6px 8px;
     border-radius: 5px;
 }
 
@@ -87,6 +96,10 @@ nav a:hover {
 
 nav a.actual {
     background-color: #0055ff;
+}
+
+.icono-carrito {
+    height: 26px;
 }
 
 .idiomas {
@@ -392,6 +405,10 @@ footer {
         align-items: flex-start;
     }
 
+    nav {
+        flex-wrap: wrap;
+    }
+
     h1 {
         font-size: 30px;
     }
@@ -412,4 +429,15 @@ footer {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* GOOGLE TRADUCTOR */
+/* Google mete una barra arriba al traducir y empuja la cabecera, así que la quitamos */
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
 }
